@@ -1,32 +1,31 @@
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/banner-dark.svg">
-  <img src="assets/banner-light.svg" alt="Juan Varela, Founder de Kuarco Labs" width="100%">
+  <img src="assets/banner-light.svg" alt="Juan Varela, Founder of Kuarco Labs" width="100%">
 </picture>
 
 <br>
 
-Diseño y construyo software de punta a punta: producto, backend, infraestructura e IA. Fundé **[Kuarco Labs](https://kuarco.com)**, un estudio de producto en Panamá, y desarrollo mis propios productos en paralelo.
+I design and build software end to end: product, backend, infrastructure and AI. I founded **[Kuarco Labs](https://kuarco.com)**, a product studio in Panama, and build my own products alongside it.
 
-Me interesa el software que una empresa puede tener y operar por sí misma, en sus propios servidores y con sus propios datos.
+I care about software that a company can own and run itself, on its own servers and with its own data.
 
-### Compañía
+### Company
 
-**[Kuarco Labs](https://kuarco.com)**: estudio de producto e IA. Diseñamos, construimos y operamos plataformas para empresas de distintos sectores en Panamá.
+<a href="https://kuarco.com"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/card-kuarco-dark.svg"><img src="assets/card-kuarco-light.svg" alt="Kuarco Labs: product and AI studio" width="100%"></picture></a>
 
-### Productos
+### Products
 
-- **[RustMail](https://github.com/vaxjc/rustmail)**: suite de correo y oficina self-hosted. Mail, calendario, reuniones, archivos y documentos en tu propio dominio. `Rust`
-- **[CodeLindo](https://codelindo.com)**: plataforma de formación para lanzar productos reales con IA, sin importar el nivel técnico. `TypeScript`
-- **GeoRush**: inteligencia GEO y auditoría SEO. Cómo te encuentran los buscadores y los motores de IA. `React` `NestJS`
-- **Forja**: despliegue de aplicaciones, bases de datos y agentes de IA sobre infraestructura propia. `Go`
+<a href="https://github.com/vaxjc/rustmail"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/card-rustmail-dark.svg"><img src="assets/card-rustmail-light.svg" alt="RustMail: self-hosted mail and office suite" width="49%"></picture></a> <a href="https://codelindo.com"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/card-codelindo-dark.svg"><img src="assets/card-codelindo-light.svg" alt="CodeLindo: learning platform for shipping with AI" width="49%"></picture></a>
+
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/card-georush-dark.svg"><img src="assets/card-georush-light.svg" alt="GeoRush: GEO and SEO intelligence" width="49%"></picture> <picture><source media="(prefers-color-scheme: dark)" srcset="assets/card-forja-dark.svg"><img src="assets/card-forja-light.svg" alt="Forja: deployment platform for apps, databases and AI agents" width="49%"></picture>
 
 ### Stack
 
-- **Lenguajes**: TypeScript, Rust, Go, Python
-- **Producto**: React, Next.js, NestJS, PostgreSQL
-- **Infraestructura**: AWS, Railway, Vercel, servidores propios
-- **IA**: agentes, LLMs, voz
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://skillicons.dev/icons?i=ts,rust,go,py,react,nextjs,nestjs,postgres,aws,vercel&theme=dark">
+  <img src="https://skillicons.dev/icons?i=ts,rust,go,py,react,nextjs,nestjs,postgres,aws,vercel&theme=light" alt="TypeScript, Rust, Go, Python, React, Next.js, NestJS, PostgreSQL, AWS, Vercel">
+</picture>
 
-### Contacto
+### Contact
 
 [kuarco.com](https://kuarco.com) · [codelindo.com](https://codelindo.com)
