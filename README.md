@@ -1,6 +1,6 @@
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/banner-dark.svg">
-  <img src="assets/banner-light.svg" alt="Software that companies own. Founder, software architect and technology strategist. Kuarco Labs, Panama City." width="100%">
+  <img src="assets/banner-light.svg" alt="Software that companies own. Founder, software architect and technology strategist. Kuarco Labs, Latin America." width="100%">
 </picture>
 
 <br>

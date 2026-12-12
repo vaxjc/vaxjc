@@ -35,7 +35,7 @@ def banner(t):
              f'Founder · Software architect · Technology strategist</text>')
     b.append(f'<line x1="50" y1="172" x2="98" y2="172" stroke="{t["fg"]}" stroke-width="2"/>')
     b.append(f'<text x="50" y="200" font-family="{MONO}" font-size="13" letter-spacing="0.6" fill="{t["muted"]}">'
-             f'KUARCO LABS  ·  PANAMA CITY</text>')
+             f'KUARCO LABS  ·  LATIN AMERICA</text>')
     b.append(f'<rect x="0.5" y="0.5" width="{W - 1}" height="{H - 1}" rx="12" fill="none" stroke="{t["line"]}"/>')
 
     return (f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}" '
@@ -57,7 +57,7 @@ def logo(key, x, y, size):
 
 CARDS = {
     "kuarco": ("cube", "Kuarco Labs", "Strategy, architecture &amp; product studio", "#00b56d",
-               ["Technology consulting, software architecture and", "product development for companies in Panama."], "Panama City"),
+               ["Technology consulting, software architecture and", "product development for companies across Latin America."], "HQ Panama City"),
     "rustmail": ("mail", "RustMail", "Mail &amp; office suite", "#e8572a",
                  ["Mail, calendar, meetings, files and docs,", "self-hosted on your own domain."], "Rust · Open source"),
     "codelindo": ("cap", "CodeLindo", "Learning platform", "#f0563a",
