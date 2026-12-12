@@ -2,6 +2,7 @@
 
 import math
 import os
+import re
 
 OUT = os.path.join(os.path.dirname(__file__), "..", "assets")
 os.makedirs(OUT, exist_ok=True)
@@ -28,45 +29,42 @@ def banner(t):
             if o > 0.03:
                 b.append(f'<circle cx="{gx}" cy="{gy}" r="1.6" fill="{t["dot"]}" opacity="{o}"/>')
 
-    b.append(f'<text x="48" y="104" font-family="{FONT}" font-size="54" font-weight="600" '
-             f'letter-spacing="-1.6" fill="{t["fg"]}">Juan Varela</text>')
+    b.append(f'<text x="48" y="104" font-family="{FONT}" font-size="44" font-weight="600" '
+             f'letter-spacing="-1.3" fill="{t["fg"]}">Software that companies own.</text>')
     b.append(f'<text x="50" y="142" font-family="{FONT}" font-size="21" fill="{t["muted"]}">'
-             f'Founder, Kuarco Labs · Software engineer</text>')
+             f'Founder of Kuarco Labs · Product, infrastructure and AI</text>')
     b.append(f'<line x1="50" y1="172" x2="98" y2="172" stroke="{t["fg"]}" stroke-width="2"/>')
     b.append(f'<text x="50" y="200" font-family="{MONO}" font-size="13" letter-spacing="0.6" fill="{t["muted"]}">'
-             f'PANAMA CITY  ·  PRODUCT  ·  INFRASTRUCTURE  ·  AI</text>')
+             f'PANAMA CITY</text>')
     b.append(f'<rect x="0.5" y="0.5" width="{W - 1}" height="{H - 1}" rx="12" fill="none" stroke="{t["line"]}"/>')
 
     return (f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}" '
-            f'role="img" aria-label="Juan Varela, Founder of Kuarco Labs">'
+            f'role="img" aria-label="Software that companies own. Founder of Kuarco Labs.">'
             f'<clipPath id="c"><rect width="{W}" height="{H}" rx="12"/></clipPath>'
             f'<g clip-path="url(#c)">{"".join(b)}</g></svg>\n')
 
 
-# Line icons on a 24-unit grid, drawn with stroke only.
-ICONS = {
-    # an isometric cube: the studio
-    "cube": '<path d="M12 2.5 20.5 7v10L12 21.5 3.5 17V7z"/><path d="M3.5 7 12 11.5 20.5 7M12 11.5v10"/>',
-    # an envelope
-    "mail": '<rect x="2.5" y="5" width="19" height="14" rx="2.5"/><path d="m3.5 6.5 8.5 6.5 8.5-6.5"/>',
-    # a graduation cap
-    "cap": '<path d="M12 4 1.8 9 12 14l10.2-5z"/><path d="M6 11.2V16c0 1.6 2.7 3 6 3s6-1.4 6-3v-4.8"/><path d="M22.2 9v5.5"/>',
-    # a globe with a search lens
-    "globe": '<circle cx="10.5" cy="10.5" r="7.5"/><path d="M3 10.5h15M10.5 3c-2.4 2.1-3.4 4.6-3.4 7.5s1 5.4 3.4 7.5M10.5 3c2.4 2.1 3.4 4.6 3.4 7.5s-1 5.4-3.4 7.5"/><path d="m16 16 5.5 5.5"/>',
-    # two servers and a deploy arrow
-    "deploy": '<rect x="2.5" y="12" width="19" height="4.5" rx="1.5"/><rect x="2.5" y="17.5" width="19" height="4" rx="1.5"/><path d="M12 2.5v7M8.5 6 12 2.5 15.5 6"/><path d="M6 14.25h.01M6 19.5h.01"/>',
-}
+LOGO_DIR = os.path.join(os.path.dirname(__file__), "logos")
+
+
+def logo(key, x, y, size):
+    """Inline a brand logo from scripts/logos as a nested <svg> placed at x, y."""
+    src = open(os.path.join(LOGO_DIR, f"{key}.svg")).read()
+    src = re.sub(r"<\?xml.*?\?>|<!--.*?-->|<title>.*?</title>", "", src, flags=re.S).strip()
+    src = re.sub(r'\s(width|height|x|y|id|role|aria-label)="[^"]*"', "", src.split(">", 1)[0], count=0) + ">" + src.split(">", 1)[1]
+    return src.replace("<svg", f'<svg x="{x}" y="{y}" width="{size}" height="{size}"', 1)
+
 
 CARDS = {
-    "kuarco": ("cube", "Kuarco Labs", "Product &amp; AI studio", "#e11d74",
+    "kuarco": ("cube", "Kuarco Labs", "Product &amp; AI studio", "#00b56d",
                ["We design, build and operate software platforms", "for companies across Panama."], "Panama City"),
-    "rustmail": ("mail", "RustMail", "Mail &amp; office suite", "#e8590c",
+    "rustmail": ("mail", "RustMail", "Mail &amp; office suite", "#e8572a",
                  ["Mail, calendar, meetings, files and docs,", "self-hosted on your own domain."], "Rust · Open source"),
-    "codelindo": ("cap", "CodeLindo", "Learning platform", "#7c3aed",
+    "codelindo": ("cap", "CodeLindo", "Learning platform", "#f0563a",
                   ["Teaches anyone to ship real products", "with AI, whatever their background."], "TypeScript"),
-    "georush": ("globe", "GeoRush", "GEO &amp; SEO intelligence", "#0284c7",
+    "georush": ("globe", "GeoRush", "GEO &amp; SEO intelligence", "#3155f5",
                 ["Audits how search engines and AI", "models find and describe a brand."], "React · NestJS"),
-    "forja": ("deploy", "Forja", "Deployment platform", "#d97706",
+    "forja": ("deploy", "Forja", "Deployment platform", "#f2590d",
               ["Deploy apps, databases and AI agents", "on infrastructure you own."], "Go"),
 }
 
@@ -79,9 +77,7 @@ def card(key, t, wide=False):
     W, H = (1000, 168) if wide else (490, 196)
     b = [f'<rect x="0.5" y="0.5" width="{W - 1}" height="{H - 1}" rx="12" fill="{t["bg"]}" stroke="{t["line"]}"/>']
     # icon tile
-    b.append(f'<rect x="28" y="28" width="48" height="48" rx="11" fill="{accent}" opacity="0.12"/>')
-    b.append(f'<g transform="translate(38 38) scale(1.1667)" fill="none" stroke="{accent}" stroke-width="1.6" '
-             f'stroke-linecap="round" stroke-linejoin="round">{ICONS[icon]}</g>')
+    b.append(logo(key, 28, 28, 48))
     b.append(f'<text x="94" y="50" font-family="{FONT}" font-size="22" font-weight="600" letter-spacing="-0.4" fill="{t["fg"]}">{title}</text>')
     b.append(f'<text x="94" y="72" font-family="{FONT}" font-size="14" fill="{accent}">{kicker}</text>')
     ty = 114 if not wide else 112

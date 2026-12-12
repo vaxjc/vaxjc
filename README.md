@@ -1,13 +1,13 @@
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/banner-dark.svg">
-  <img src="assets/banner-light.svg" alt="Juan Varela, Founder of Kuarco Labs" width="100%">
+  <img src="assets/banner-light.svg" alt="Software that companies own. Founder of Kuarco Labs, Panama City." width="100%">
 </picture>
 
 <br>
 
 I design and build software end to end: product, backend, infrastructure and AI. I founded **[Kuarco Labs](https://kuarco.com)**, a product studio in Panama, and build my own products alongside it.
 
-I care about software that a company can own and run itself, on its own servers and with its own data.
+Most of what I build runs on infrastructure the customer controls: their servers, their domain, their data.
 
 ### Company
 
