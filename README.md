@@ -1,23 +1,23 @@
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/banner-dark.svg">
-  <img src="assets/banner-light.svg" alt="Software that companies own. Founder of Kuarco Labs, Panama City." width="100%">
+  <img src="assets/banner-light.svg" alt="Software that companies own. Founder, software architect and technology strategist. Kuarco Labs, Panama City." width="100%">
 </picture>
 
 <br>
 
-I design and build software end to end: product, backend, infrastructure and AI. I founded **[Kuarco Labs](https://kuarco.com)**, a product studio in Panama, and build my own products alongside it.
-
-Most of what I build runs on infrastructure the customer controls: their servers, their domain, their data.
+I help companies decide what to build, design how it should work and ship it, from product to infrastructure and AI. I build for ownership: the company's servers, domain and data.
 
 ### Company
 
-<a href="https://kuarco.com"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/card-kuarco-dark.svg"><img src="assets/card-kuarco-light.svg" alt="Kuarco Labs: product and AI studio" width="100%"></picture></a>
+<a href="https://kuarco.com"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/card-kuarco-dark.svg"><img src="assets/card-kuarco-light.svg" alt="Kuarco Labs: strategy, architecture and product studio" width="100%"></picture></a>
 
 ### Products
 
 <a href="https://github.com/vaxjc/rustmail"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/card-rustmail-dark.svg"><img src="assets/card-rustmail-light.svg" alt="RustMail: self-hosted mail and office suite" width="49%"></picture></a> <a href="https://codelindo.com"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/card-codelindo-dark.svg"><img src="assets/card-codelindo-light.svg" alt="CodeLindo: learning platform for shipping with AI" width="49%"></picture></a>
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="assets/card-georush-dark.svg"><img src="assets/card-georush-light.svg" alt="GeoRush: GEO and SEO intelligence" width="49%"></picture> <picture><source media="(prefers-color-scheme: dark)" srcset="assets/card-forja-dark.svg"><img src="assets/card-forja-light.svg" alt="Forja: deployment platform for apps, databases and AI agents" width="49%"></picture>
+
+<a href="https://medvision.pro"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/card-medvision-dark.svg"><img src="assets/card-medvision-light.svg" alt="MedVision: clinic management platform" width="100%"></picture></a>
 
 ### Stack
 

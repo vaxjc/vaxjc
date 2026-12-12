@@ -32,14 +32,14 @@ def banner(t):
     b.append(f'<text x="48" y="104" font-family="{FONT}" font-size="44" font-weight="600" '
              f'letter-spacing="-1.3" fill="{t["fg"]}">Software that companies own.</text>')
     b.append(f'<text x="50" y="142" font-family="{FONT}" font-size="21" fill="{t["muted"]}">'
-             f'Founder of Kuarco Labs · Product, infrastructure and AI</text>')
+             f'Founder · Software architect · Technology strategist</text>')
     b.append(f'<line x1="50" y1="172" x2="98" y2="172" stroke="{t["fg"]}" stroke-width="2"/>')
     b.append(f'<text x="50" y="200" font-family="{MONO}" font-size="13" letter-spacing="0.6" fill="{t["muted"]}">'
-             f'PANAMA CITY</text>')
+             f'KUARCO LABS  ·  PANAMA CITY</text>')
     b.append(f'<rect x="0.5" y="0.5" width="{W - 1}" height="{H - 1}" rx="12" fill="none" stroke="{t["line"]}"/>')
 
     return (f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}" '
-            f'role="img" aria-label="Software that companies own. Founder of Kuarco Labs.">'
+            f'role="img" aria-label="Software that companies own. Founder, software architect and technology strategist.">'
             f'<clipPath id="c"><rect width="{W}" height="{H}" rx="12"/></clipPath>'
             f'<g clip-path="url(#c)">{"".join(b)}</g></svg>\n')
 
@@ -56,8 +56,8 @@ def logo(key, x, y, size):
 
 
 CARDS = {
-    "kuarco": ("cube", "Kuarco Labs", "Product &amp; AI studio", "#00b56d",
-               ["We design, build and operate software platforms", "for companies across Panama."], "Panama City"),
+    "kuarco": ("cube", "Kuarco Labs", "Strategy, architecture &amp; product studio", "#00b56d",
+               ["Technology consulting, software architecture and", "product development for companies in Panama."], "Panama City"),
     "rustmail": ("mail", "RustMail", "Mail &amp; office suite", "#e8572a",
                  ["Mail, calendar, meetings, files and docs,", "self-hosted on your own domain."], "Rust · Open source"),
     "codelindo": ("cap", "CodeLindo", "Learning platform", "#f0563a",
@@ -66,14 +66,19 @@ CARDS = {
                 ["Audits how search engines and AI", "models find and describe a brand."], "React · NestJS"),
     "forja": ("deploy", "Forja", "Deployment platform", "#f2590d",
               ["Deploy apps, databases and AI agents", "on infrastructure you own."], "Go"),
+    "medvision": ("pulse", "MedVision", "Clinic management platform", ("#54504c", "#c9c3bc"),
+                  ["Patients, scheduling, records and billing", "for clinics, with a built-in AI assistant."], "React · Node.js · PostgreSQL"),
 }
 
 
-LINKED = {"kuarco", "rustmail", "codelindo"}
+LINKED = {"kuarco", "rustmail", "codelindo", "medvision"}
+WIDE = {"kuarco", "medvision"}
 
 
 def card(key, t, wide=False):
     icon, title, kicker, accent, lines, tag = CARDS[key]
+    if isinstance(accent, tuple):  # (light, dark) for brands whose color only works on one theme
+        accent = accent[0] if t is THEMES["light"] else accent[1]
     W, H = (1000, 168) if wide else (490, 196)
     b = [f'<rect x="0.5" y="0.5" width="{W - 1}" height="{H - 1}" rx="12" fill="{t["bg"]}" stroke="{t["line"]}"/>']
     # icon tile
@@ -98,7 +103,7 @@ if __name__ == "__main__":
     for name, theme in THEMES.items():
         files = {f"banner-{name}.svg": banner(theme)}
         for key in CARDS:
-            files[f"card-{key}-{name}.svg"] = card(key, theme, wide=key == "kuarco")
+            files[f"card-{key}-{name}.svg"] = card(key, theme, wide=key in WIDE)
         for fname, content in files.items():
             with open(os.path.join(OUT, fname), "w") as f:
                 f.write(content)
